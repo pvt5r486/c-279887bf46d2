@@ -15,12 +15,55 @@
     <meta name="theme-color" content="#140c0a" />
     <link rel="icon" type="image/png" href="./assets/images/icon-192.png" />
     <link rel="apple-touch-icon" href="./assets/images/icon-192.png" />
+    <!--
+      主畫面圖示開啟時系統先顯示的啟動圖：整張是下面開場幕的同一個深色。
+      由 scripts/make-startup-images.mjs 產生（圖與這一段）。圖的大小要跟螢幕完全一樣系統才會用；
+      iPad 會忽略 orientation、橫向時把直向的圖拉伸來用，純色不受影響，所以兩個方向都放。
+    -->
+    <link rel="apple-touch-startup-image" href="./assets/images/startup/startup-2266x1488.png" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="./assets/images/startup/startup-1488x2266.png" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="./assets/images/startup/startup-2048x1536.png" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="./assets/images/startup/startup-1536x2048.png" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="./assets/images/startup/startup-2160x1620.png" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="./assets/images/startup/startup-1620x2160.png" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="./assets/images/startup/startup-2360x1640.png" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="./assets/images/startup/startup-1640x2360.png" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="./assets/images/startup/startup-2224x1668.png" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="./assets/images/startup/startup-1668x2224.png" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="./assets/images/startup/startup-2388x1668.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="./assets/images/startup/startup-1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="./assets/images/startup/startup-2420x1668.png" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="./assets/images/startup/startup-1668x2420.png" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="./assets/images/startup/startup-2732x2048.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="./assets/images/startup/startup-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="./assets/images/startup/startup-2752x2064.png" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="./assets/images/startup/startup-2064x2752.png" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
     <title>2026 聖誕大冒險</title>
-    <style>html,body{background-color:#140c0a;margin:0}</style>
-    <script type="module" crossorigin src="./assets/index-DpejxMqR.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-k778Pwr2.css">
+    <style>html,body{background-color:#140c0a;margin:0}#boot-splash{z-index:2147483000;opacity:1;background-color:#140c0a;transition:opacity .28s ease-out;position:fixed;inset:0}#boot-splash[data-state=leaving]{opacity:0;pointer-events:none}</style>
+    <script type="module" crossorigin src="./assets/index-CRnRXthV.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dr1_eLtq.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
+    <div id="boot-splash" aria-hidden="true"></div>
+    <script>
+      /* 主程式載入失敗或掛載前出錯時的保底：4 秒後開場幕還在且沒開始淡出，就自己淡掉移除 */
+      (function () {
+        try {
+          window.setTimeout(function () {
+            try {
+              var s = document.getElementById('boot-splash');
+              if (!s || s.getAttribute('data-state') === 'leaving') return;
+              s.setAttribute('data-state', 'leaving');
+              window.setTimeout(function () {
+                try {
+                  if (s.parentNode) s.parentNode.removeChild(s);
+                } catch (_e) {}
+              }, 320);
+            } catch (_e) {}
+          }, 4000);
+        } catch (_e) {}
+      })();
+    </script>
     <div id="root"></div>
   </body>
 </html>
